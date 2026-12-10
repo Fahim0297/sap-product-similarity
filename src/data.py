@@ -172,16 +172,17 @@ def load_products(rebuild: bool = False) -> pd.DataFrame:
 
 def summary(df: pd.DataFrame) -> dict:
     """Coverage figures to quote in the README."""
+    share = lambda mask: round(float(mask.mean()), 3)  # noqa: E731
     return {
         "rows": len(df),
-        "brand_coverage": round(df["brand"].notna().mean(), 3),
-        "colour_coverage": round((df["colour_source"] != "none").mean(), 3),
-        "colour_from_name": round((df["colour_source"] == "name").mean(), 3),
-        "category_from_child": round((df["category_source"] == "child_category").mean(), 3),
-        "category_from_node": round((df["category_source"] == "browsenode").mean(), 3),
-        "price_imputed": round(df["price_missing"].mean(), 3),
-        "weight_coverage": round(df["weight_g"].notna().mean(), 3),
-        "image_coverage": round(df["image_url"].notna().mean(), 3),
+        "brand_coverage": share(df["brand"].notna()),
+        "colour_coverage": share(df["colour_source"] != "none"),
+        "colour_from_name": share(df["colour_source"] == "name"),
+        "category_from_child": share(df["category_source"] == "child_category"),
+        "category_from_node": share(df["category_source"] == "browsenode"),
+        "price_imputed": share(df["price_missing"]),
+        "weight_coverage": share(df["weight_g"].notna()),
+        "image_coverage": share(df["image_url"].notna()),
     }
 
 

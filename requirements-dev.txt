@@ -4,3 +4,7 @@ matplotlib
 jupyterlab
 ipykernel
 pytest
+numpy
+scipy
+scikit-learn
+sentence-transformers
