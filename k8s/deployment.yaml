@@ -1,0 +1,52 @@
+# Runs the similarity API. Build the image first:  docker build -t sap-product-similarity:latest .
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-similarity
+  labels:
+    app: product-similarity
+spec:
+  replicas: 2                      # two pods: no downtime if one restarts
+  selector:
+    matchLabels:
+      app: product-similarity
+  template:
+    metadata:
+      labels:
+        app: product-similarity
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001           # matches the user created in the Dockerfile
+      containers:
+        - name: api
+          image: sap-product-similarity:latest
+          imagePullPolicy: IfNotPresent   # use the locally built image (kind / minikube)
+          ports:
+            - containerPort: 8000
+          env:
+            - name: CACHE_SIZE
+              value: "4096"
+            # Optional: change the attribute weights without rebuilding the image
+            # - name: SIMILARITY_WEIGHTS
+            #   value: '{"text": 0.5, "category": 0.3, "price": 0.2}'
+          resources:
+            requests:              # measured ~220 MiB in use after startup
+              cpu: 250m
+              memory: 384Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+          readinessProbe:          # only send traffic once the index is loaded
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:           # restart the pod if it stops responding
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            failureThreshold: 3

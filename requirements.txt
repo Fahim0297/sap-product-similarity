@@ -1,0 +1,8 @@
+# Runtime dependencies for the API image (no PyTorch: embeddings are pre-built).
+# Dev / notebook / index-building tools are in requirements-dev.txt.
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+numpy>=1.26,<3
+scipy>=1.11,<2
+pandas>=2.1,<3
+pyarrow>=14

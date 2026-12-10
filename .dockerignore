@@ -1,0 +1,8 @@
+# Send only what the image needs to the Docker build
+*
+!app.py
+!requirements.txt
+!src/
+!artifacts/features.npz
+!artifacts/catalogue.parquet
+**/__pycache__

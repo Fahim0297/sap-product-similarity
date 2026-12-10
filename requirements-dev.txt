@@ -8,3 +8,7 @@ numpy
 scipy
 scikit-learn
 sentence-transformers
+rich
+fastapi
+uvicorn
+httpx
