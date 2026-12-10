@@ -3,3 +3,4 @@ pyarrow
 matplotlib
 jupyterlab
 ipykernel
+pytest
